@@ -1,3 +1,3 @@
-# ubuntu-vnc-xfce wiki
+# `ubuntu-vnc-xfce` wiki
 
 TODO
