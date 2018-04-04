@@ -1,6 +1,4 @@
-# Troubleshooting
-
-#### Table of Content
+## Troubleshooting
 
 - [VNC Viewer connection problem "Too many security failures"](#user-content-vnc-viewer-connection-problem-too-many-security-failures)
 - [Firefox tab crashes "Gah. Your tab just crashed."](#user-content-firefox-tab-crashes-gah-your-tab-just-crashed)
