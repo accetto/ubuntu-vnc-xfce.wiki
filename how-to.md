@@ -17,7 +17,9 @@ Using the build argument **VNC_PW** it's possible to change the default VNC pass
 
 ## Override VNC resolution
 
-TODO
+The default VNC resolution is currently set to **1360x768** pixels. To change it for a new container, simply provide the value through the environment variable **VNC\_RESOLUTION**:
+
+> docker run -it -p 25901:5901 -p 26901:6901 **-e "VNC_RESOLUTION=800x600"** accetto/ubuntu-vnc-xfce-firefox
 
 ## Override VNC user
 
