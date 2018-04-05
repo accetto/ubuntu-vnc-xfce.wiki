@@ -18,4 +18,6 @@ Build arguments and environment variables **BLACKLIST_TIMEOUT** and **BLACKLIST_
 
 ## Firefox tab crashes "Gah. Your tab just crashed."
 
-TODO
+Sometimes Firefox tab crashes with the message "Gah. Your tab just crashed.". It's only possible to "Close Tab" or "Restore This Tab", but after restore it crashes again. It happens only on some websites.
+
+
