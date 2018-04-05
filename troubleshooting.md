@@ -5,7 +5,9 @@
 
 ## VNC Viewer connection problem "Too many security failures"
 
-This problem has been reported for containers created from images up to version *1.1.2*. It has been caused by the VNC built-in blacklist policy, which was too tight. It was mitigated in version *1.1.3* by softening the policy. The blacklisting has been effectively disabled by default by setting the following VNC parameters:
+This problem has been reported for containers running on QNAP's Container Station, when connecting with TigerVNC Viewer. The containers have been created from images older than version **1.1.3** 
+
+It has been caused by the VNC built-in blacklist policy, which was too tight. It was mitigated in version **1.1.3** by softening the blacklisting policy. It has been effectively disabled by default by setting the following VNC parameters:
 
 ```
 BlacklistTimetout = 0
