@@ -20,4 +20,13 @@ Build arguments and environment variables **BLACKLIST_TIMEOUT** and **BLACKLIST_
 
 Sometimes Firefox tab crashes with the message "Gah. Your tab just crashed.". It's only possible to "Close Tab" or "Restore This Tab", but after restore it crashes again. It happens only on some websites.
 
+The cause is a documented problem in Firefox Quantum. It can be mitigated by setting the following Firefox preferences:
 
+```
+browser.tabs.remote.autostart
+browser.tabs.remote.autostart.2
+```
+
+Open the Firefox's Configuration Editor by navigating to **about:config** and set the above preferences to **false**.
+
+These preferences will be automatically set in future image releases.
