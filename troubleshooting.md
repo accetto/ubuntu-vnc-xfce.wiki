@@ -27,6 +27,8 @@ browser.tabs.remote.autostart
 browser.tabs.remote.autostart.2
 ```
 
-Open the Firefox's Configuration Editor by navigating to **about:config** and set the above preferences to **false**.
+Open the Firefox's Configuration Editor by navigating to **about:config** and set the above preferences to **false**:
+
+![Firefox_preferences_browser_tabs](/uploads/d64a1cb2fe227e65a33c738ba2c81ccf/Firefox_preferences_browser_tabs.png)
 
 These preferences will be automatically set in future image releases.
