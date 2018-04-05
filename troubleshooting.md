@@ -12,7 +12,7 @@ BlacklistTimetout = 0
 BlacklistThreshold = 20
 ```
 
-Newly introduced build arguments and environment variables **BLACKLIST_TIMEOUT** and **BLACKLIST_THRESHOLD** allow further customization in environments, where a tighter blacklisting policy is required.
+Build arguments and environment variables **BLACKLIST_TIMEOUT** and **BLACKLIST_THRESHOLD** (available from version *1.1.3*) allow further customization in environments, where tighter blacklisting rules are required.
 
 ## Firefox tab crashes "Gah. Your tab just crashed."
 
