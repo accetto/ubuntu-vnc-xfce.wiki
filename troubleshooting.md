@@ -5,7 +5,14 @@
 
 ## VNC Viewer connection problem "Too many security failures"
 
-TODO
+This problem has been reported for containers created from images up to version *1.1.2*. It has been caused by the VNC built-in blacklist policy, which was too tight. It was mitigated in version *1.1.3* by softening the policy. The blacklisting has been effectively disabled by default by setting the following VNC parameters:
+
+```
+BlacklistTimetout = 0
+BlacklistThreshold = 20
+```
+
+Newly introduced build arguments and environment variables **BLACKLIST_TIMEOUT** and **BLACKLIST_THRESHOLD** allow further customization in environments, where a tighter blacklisting policy is required.
 
 ## Firefox tab crashes "Gah. Your tab just crashed."
 
