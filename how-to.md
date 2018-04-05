@@ -9,7 +9,11 @@
 
 ## Override VNC password
 
-TODO
+The default VNC password is **headless**. To change it for a new container, simply provide its value through the environment variable **VNC_PW**:
+
+> docker run -d -p 25901:5901 -p 26901:6901 **-e "VNC_PW=newpassword"** accetto/ubuntu-vnc-xfce-firefox
+
+Using the build argument **VNC_PW** it's possible to change the default VNC password for a new image.
 
 ## Override VNC resolution
 
