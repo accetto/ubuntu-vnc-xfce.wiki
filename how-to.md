@@ -1,11 +1,11 @@
 ### Table of content
 
-- [How to override VNC password?](#user-content-override-vnc-password)
-- [How to override VNC resolution?](#user-content-override-vnc-resolution)
-- [How to override VNC users?](#user-content-override-vnc-users)
-- [How to override VNC blacklist parameters?](#user-content-override-vnc-blacklist-parameters)
-- [How to use pre-configured Firefox profile?](#user-content-use-pre-configured-firefox-profile)
-- [How to create image with pre-configured Firefox profile?](#user-content-create-image-with-pre-configured-firefox-profile)
+- [How to override the VNC password?](#user-content-override-vnc-password)
+- [How to override the VNC resolution?](#user-content-override-vnc-resolution)
+- [How to override the VNC user?](#user-content-override-vnc-users)
+- [How to override the VNC blacklist parameters?](#user-content-override-vnc-blacklist-parameters)
+- [How to use a pre-configured Firefox profile?](#user-content-use-pre-configured-firefox-profile)
+- [How to build an image with a pre-configured Firefox profile?](#user-content-create-image-with-pre-configured-firefox-profile)
 
 ## Override VNC password
 
@@ -69,6 +69,34 @@ Be aware that the folder **/share/homes/joe/fxprofile** will be created if it ha
 
 ## Create image with pre-configured Firefox profile
 
-TODO
+Using a simple **Dockerfile** it is easy to create a new Docker image, which will already include a pre-configured Firefox profile data.
+
+You can begin by starting [Firefox](https://www.mozilla.org) with parameter **P** (notice the capital 'P').
+
+For example, on Linux type the following into the terminal window:
+
+    firefox -P
+
+On Windows type something like the following into the command prompt window:
+
+    "C:\Program Files\Mozilla Firefox\firefox.exe" -P
+
+A Firefox start-up dialog will show up and you can create a fresh new Firefox profile in a folder of your choice: 
+
+![firefox-P](/uploads/46f6f25cb53a8635ea21892482707057/firefox-P.png)
+
+Then you can start Firefox with the new profile and complete its configuration. You can even create the profile and configure it while working offline first.
+
+Optionally do some cleaning afterwards and copy the whole Firefox profile (the folder named **firefox**) into the working folder in which you will build the new docker image.
+
+For example, the provided [Dockerfile-firefox-profile](https://github.com/accetto/ubuntu-vnc-xfce.git) expects the Firefox profile data in the folder **./src/firefox/profile/** because it includes the following command line:
+
+    COPY ./src/firefox/profile/ $HOME/.mozilla/
+
+Using the provided [Dockerfile-firefox-profile](https://github.com/accetto/ubuntu-vnc-xfce.git) you can build the new image like this:
+
+    docker build -f Dockerfile-firefox-profile -t accetto/ubuntu-vnc-xfce-firefox-profile .
+
+The image `accetto/ubuntu-vnc-xfce-firefox-profile` now includes your very own Firefox configuration and makes it even easier to create light-weight and pre-configured web browser containers.
 
 [TOC](#user-content-table-of-content)
