@@ -2,7 +2,7 @@
 
 - [How to override VNC password?](#user-content-override-vnc-password)
 - [How to override VNC resolution?](#user-content-override-vnc-resolution)
-- [How to override VNC user?](#user-content-override-vncuser)
+- [How to override VNC users?](#user-content-override-vnc-users)
 - [How to override VNC blacklist parameters?](#user-content-override-vnc-blacklist-parameters)
 - [How to use pre-configured Firefox profile?](#user-content-use-pre-configured-firefox-profile)
 - [How to create image with pre-configured Firefox profile?](#user-content-create-image-with-pre-configured-firefox-profile)
@@ -11,7 +11,7 @@
 
 The default VNC password is **headless**. To change it for a new container, simply provide its value through the environment variable **VNC_PW**:
 
-> docker run -d -p 25901:5901 -p 26901:6901 **-e VNC_PW=newpassword** accetto/ubuntu-vnc-xfce-firefox
+> docker run -d -P **-e VNC_PW=newpassword** accetto/ubuntu-vnc-xfce-firefox
 
 Using the build argument **VNC_PW** it's possible to change the default VNC password for a new image.
 
@@ -19,11 +19,27 @@ Using the build argument **VNC_PW** it's possible to change the default VNC pass
 
 The default VNC resolution is set to **1360x768** pixels. To change it for a new container, simply provide the value through the environment variable **VNC\_RESOLUTION**:
 
-> docker run -it -p 25901:5901 -p 26901:6901 **-e VNC_RESOLUTION=800x600** accetto/ubuntu-vnc-xfce-firefox
+> docker run -d -P **-e VNC_RESOLUTION=800x600** accetto/ubuntu-vnc-xfce-firefox
 
-## Override VNC user
+[TOC](#user-content-table-of-content)
 
-TODO
+## Override VNC users
+
+To run a new container under a non-root user **2017:2000**, use the **user** parameter of the docker **run** command:
+
+> docker run -d -P **--user 2017:2000** accetto/ubuntu-vnc-xfce-firefox
+
+There will be some user limitations inside the container because of the simplified configuration of such a user. Depending on the use case, it could be seen as an advantage or a disadvantage.
+
+Note that in this case the user must be specified numerically (as **uid** or **uid:gid**).
+
+The **root** user on the other hand can be specified numerically or by its name (as **0**, **0:0**, **root** or **root:root**):
+
+>docker run -d -P **--user root** accetto/ubuntu-vnc-xfce-firefox
+
+Again, depending on the use case, running a container under the privileged **root** user could be seen as an advantage or a disadvantage. In any case, you should be aware of potential securiry risks.
+
+[TOC](#user-content-table-of-content)
 
 ## Override VNC blacklist parameters
 
