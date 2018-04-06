@@ -53,9 +53,22 @@ The VNC parameters **BlacklistTimeout** and **BlacklistThreshold** are configura
 
 ## Use pre-configured Firefox profile
 
-TODO
+Containers based on the image with [Firefox](https://www.mozilla.org) can make use of the additional mounting point **/headless/.mozilla** and mount some externally accessible folder on it. It can be a local named volume (e.g. **my_Profile**) or a shared folder (e.g. **/share/homes/joe/fxprofile**).
+
+The following container uses the shared folder **/share/homes/joe/fxprofile** for the Firefox profile data:
+
+> docker run -d -P **-v /share/homes/joe/fxprofile:/headless/.mozilla** accetto/ubuntu-vnc-xfce-firefox
+
+The shared profile folder can be already pre-loaded with some pre-configured Firefox profile data or the default profile created on the first Firefox run can be overwritten afterwards. That way it is possible to quickly create containers with prefabricated web browser configurations.
+
+Make sure that the container has the correct access permissions to the volume folder. Note also that volumes survive container re-creation.
+
+Be aware that the folder **/share/homes/joe/fxprofile** will be created if it hasn't existed yet and that it will belong to the local account creating the container. The access permission must be adjusted, so the user **headless:headless** from **inside the container** will get writing permissions to the folder. Otherwise Firefox fails to start ("Profile Missing" message). Note also that the folder will not be removed automatically after destroying the container.
+
+[TOC](#user-content-table-of-content)
 
 ## Create image with pre-configured Firefox profile
 
 TODO
 
+[TOC](#user-content-table-of-content)
