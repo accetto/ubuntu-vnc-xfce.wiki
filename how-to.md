@@ -83,7 +83,7 @@ On Windows type something like the following into the command prompt window:
 
 The Firefox start-up dialog shows up and you can create a fresh new Firefox profile in a folder of your choice: 
 
-![firefox-P](/uploads/46f6f25cb53a8635ea21892482707057/firefox-P.png)
+![firefox-P](images/firefox-P.png)
 
 Then you can start Firefox with the new profile and complete its configuration. You can even create the profile and configure it while working offline first.
 
