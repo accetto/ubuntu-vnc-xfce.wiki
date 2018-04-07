@@ -1,6 +1,6 @@
 # `ubuntu-vnc-xfce` wiki
 
-This project contains resources for building Docker images based on **Ubuntu**, with **Xfce** desktop and headless **VNC**/**noVNC** environments. Also an image with **Firefox** browser is included. They are all based on the official [`ubuntu`](https://hub.docker.com/_/ubuntu/) Docker images.
+This repository contains resources for building Docker images based on **Ubuntu**, with **Xfce** desktop and headless **VNC**/**noVNC** environments, optionally also with **Firefox** browser. All images are based on the official [ubuntu](https://hub.docker.com/_/ubuntu/) Docker images.
 
 For the basic description check the project's **README** and **CHANGELOG** files.
 
