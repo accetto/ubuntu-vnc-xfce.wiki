@@ -1,4 +1,4 @@
-### Table of content
+#### Table of content
 
 - [How to override the VNC password?](#user-content-overriding-vnc-password)
 - [How to override the VNC resolution?](#user-content-overriding-vnc-resolution)
