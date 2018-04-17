@@ -1,11 +1,89 @@
 #### Table of content
 
+- [How to create containers?](#user-content-creating-containers)
+- [How to use the containers?](#user-content-using-containers)
 - [How to override the VNC password?](#user-content-overriding-vnc-password)
 - [How to override the VNC resolution?](#user-content-overriding-vnc-resolution)
 - [How to override the VNC user?](#user-content-overriding-vnc-user)
 - [How to override the VNC blacklist parameters?](#user-content-overriding-vnc-blacklist-parameters)
-- [How to use a pre-configured Firefox profile?](#user-content-use-pre-configured-firefox-profiles)
-- [How to build an image with a pre-configured Firefox profile?](#user-content-create-images-with-pre-configured-firefox-profile)
+- [How to use pre-configured Firefox preferences?][#user-content-using-pre-configured-firefox-preferences]
+- [How to use pre-configured Firefox profiles?](#user-content-using-pre-configured-firefox-profiles)
+- [How to build an image with a pre-configured Firefox profile?](#user-content-building-image-with-pre-configured-firefox-profile)
+
+[docker-ubuntu]: https://hub.docker.com/_/ubuntu/
+[xfce]: http://www.xfce.org
+[tigervnc]: http://tigervnc.org
+[novnc]: https://github.com/kanaka/noVNC
+[leafpad]: https://en.wikipedia.org/wiki/Leafpad
+[tightvnc]: http://www.tightvnc.com
+[firefox]: https://www.mozilla.org
+
+[acceto-docker-vnc-base]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce/
+[accetto-docker-vnc-firefox]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox/
+
+## Creating containers
+
+The [base image][acceto-docker-vnc-base] can be used for creating headless [Ubuntu][docker-ubuntu] containers with [Xfce][xfce] desktops, that are accessible over **VNC** or [noVNC][novnc]. Be aware that such containers run under the privileged **root** user by default.
+
+The following container will not use any external volumes and it will listen on the **TCP** ports **25901** (VNC) and **26901** (noVNC):
+
+```docker
+docker run -d -p 25901:5901 -p 26901:6901 accetto/ubuntu-vnc-xfce
+```
+
+Containers created from the [image with Firefox][accetto-docker-vnc-firefox] run under the non-root user **headless:headless** by default.
+
+The following container wil create or re-use the local named volume **my\_Documents** mounted as `/headless/Documents` and the local named volume **my\_Downloads** mounted as `/headless/Downloads`. Its Firefox profile will be created or re-used on the local named volume **my_Profile** mounted as `/headless/.mozilla`. The container will be accessible through the same **TCP** ports as the one above:
+
+```docker
+docker run -d -p 25901:5901 -p 26901:6901 -v my_Documents:/headless/Documents -v my_Downloads:/headless/Downloads -v my_Profile:/headless/.mozilla accetto/ubuntu-vnc-xfce-firefox
+```
+
+The following container will use the shared folder **/share/homes/joe/download** mounted as `/headless/Downloads` and it will be accessible through the same **TCP** ports:
+
+```docker  
+docker run -d -p 25901:5901 -p 26901:6901 -v /share/homes/joe/download:/headless/Downloads accetto/ubuntu-vnc-xfce-firefox
+```
+
+Be aware that the folder **/share/homes/joe/download** will be created if it hasn't existed yet and that it will not be removed automatically after destroying the container. It will also be necessary to adjust the access permissions, because the folder will belong to the local account creating the container.
+
+[TOC](#user-content-table-of-content)
+
+## Using containers
+
+There are currently three ways, how to use the created containers remotely.
+
+Note that the default VNC password for all three cases is **headless**.
+
+### Over VNC
+
+To be able to use the containers over **VNC**, a **VNC Viewer** is needed (e.g. [TigerVNC][tigervnc] or [TightVNC][tightvnc]).
+
+The VNC Viewer should connect to the host running the container, pointing to the host's port mapped to the container's port **5901**. 
+
+For example, if the container have been created on a host called **mynas** using the parameters described above, the VNC Viewer should connect to the URL `mynas:25901`.
+
+### Over noVNC
+
+To be able to use the containers over [noVNC][novnc], an **HTML5** capable web browser is needed. It means, that any modern web browser can be used.
+
+The browser should navigate to the host running the container, pointing to the host's port mapped to the container's port **6901**.
+
+However, since the version **1.2.0** the containers support also the **full noVNC client**, additionally to the previously supported **light noVNC client**. The connection URL differs slightly in both cases.
+
+If the container have been created on a host called **mynas** using the parameters described above, then the web browser should navigate to the following URLs:
+
+- full client: `http://mynas:26901/vnc.html`
+- light client: `http://mynas:26901/vnc_lite.html`
+
+It's also possible to provide the password like this:
+
+- full client: `http://mynas:26901/vnc.html?password=headless`
+- light client: `http://mynas:26901/vnc_lite.html?password=headless`
+
+The most convenient way is to bookmark the used URLs.
+
+[TOC](#user-content-table-of-content)
 
 ## Overriding VNC password
 
@@ -51,7 +129,13 @@ The VNC parameters **BlacklistTimeout** and **BlacklistThreshold** are configura
 
 [TOC](#user-content-table-of-content)
 
-## Use pre-configured Firefox profiles
+## Using pre-configured Firefox preferences
+
+TODO
+
+[TOC](#user-content-table-of-content)
+
+## Using pre-configured Firefox profiles
 
 Containers based on the image with Firefox ([accetto/ubuntu-vnc-xfce-firefox](https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox/)) can make use of the additional mounting point **/headless/.mozilla** and mount some externally accessible folder on it. It could be a local named volume (e.g. **my_Profile**) or a shared folder (e.g. **/share/homes/joe/fxprofile**).
 
@@ -67,7 +151,7 @@ Be aware that the folder **/share/homes/joe/fxprofile** will be created if it ha
 
 [TOC](#user-content-table-of-content)
 
-## Create images with pre-configured Firefox profile
+## Building image with pre-configured Firefox profile
 
 Using a simple Dockerfile it is easy to create a new Docker image, which will already include a pre-configured Firefox profile data.
 
