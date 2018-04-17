@@ -6,7 +6,7 @@
 - [How to override the VNC resolution?](#user-content-overriding-vnc-resolution)
 - [How to override the VNC user?](#user-content-overriding-vnc-user)
 - [How to override the VNC blacklist parameters?](#user-content-overriding-vnc-blacklist-parameters)
-- [How to use pre-configured Firefox preferences?][#user-content-using-pre-configured-firefox-preferences]
+- [How to use pre-configured Firefox preferences?](#user-content-using-pre-configured-firefox-preferences)
 - [How to use pre-configured Firefox profiles?](#user-content-using-pre-configured-firefox-profiles)
 - [How to build an image with a pre-configured Firefox profile?](#user-content-building-image-with-pre-configured-firefox-profile)
 
