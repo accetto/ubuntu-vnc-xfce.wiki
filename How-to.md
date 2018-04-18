@@ -1,3 +1,6 @@
+<!-- markdownlint-disable MD002 -->
+<!-- markdownlint-disable MD041 -->
+
 #### Table of content
 
 - [How to create containers?](#user-content-creating-containers)
@@ -131,13 +134,66 @@ The VNC parameters **BlacklistTimeout** and **BlacklistThreshold** are configura
 
 ## Using pre-configured Firefox preferences
 
-TODO
+Containers created from the images with Firefox ([accetto/ubuntu-vnc-xfce-firefox](https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox/)) come with two configuration files you can put your default Firefox preferences in. These two files have slightly different functions and are stored in different folders, but both are fully editable by the non-root **VNC user** (**headless:headless** by default).
+
+### user.js
+
+The first file is named **user.js** and it is stored in the folder **/headless/.mozilla/firefox/profile0.default/**. The folder is a pre-created folder for the default Firefox profile, but it contains only the **user.js** file at first. The actual profile will be created by the Firefox itself on its first start.
+
+You can rename the profile folder if you don't like the default name. However, you have to adjust the **/headless/.mozilla/firefox/profiles.ini** file accordingly:
+
+<!-- markdownlint-disable MD009 -->
+> [Profile0]  
+> Name=default  
+> IsRelative=1  
+> Path=**profile0.default**  
+> Default=1  
+
+Preferences put into the **user.js** will be forced for each new Firefox session. However, the file has only profile scope. 
+
+If the profile containing the **user.js** is deleted and a new one is created, then there will be no **user.js**. If that's what you want, then you can also delete the file alone. It will not be recreated automatically. 
+
+However, if you change your mind or just made a mistake, then you can use the backup copy **/headless/.mozilla/firefox/user.js.txt**. Just put it into your new profile folder and renamed it to **user.js**.
+
+The default **user.js** content looks currently like this:
+
+```javascript
+// Issue #2: Firefox tab crashes "Gah. Your tab just crashed."
+// Mitigate the tab crashing problem by forcing the following preferences:
+user_pref("browser.tabs.remote.autostart", false);
+user_pref("browser.tabs.remote.autostart.2", false);
+
+// Add the preferences you want to force here.
+// The preferences will be forced for each session, but only in the profile containing this file.
+// There is also a backup copy of this file (/headless/.mozilla/firefox/user.js.txt).
+// The VNC user ('headles:headless' by default) has got permissions to modify or delete this file.
+```
+
+### accetto-all.js
+
+The second file is named **accetto-all.js** and it is stored in the folder **/usr/lib/firefox/browser/defaults/preferences/all-accetto.js**. The preferences put into this file will be also forced for each new Firefox sessions, but in all profiles. If you delete a profile and a create new file, these preferences will be always applied.
+
+The file **accetto-all.js** is effectively empty because its content looks currently like this:
+
+```javascript
+// Issue #2: Firefox tab crashes "Gah. Your tab just crashed."
+// Mitigate the tab crashing problem by forcing the following preferences:
+// user_pref("browser.tabs.remote.autostart", false);
+// user_pref("browser.tabs.remote.autostart.2", false);
+// Moved to 'user.js' so the users can control it.
+
+// Add the preferences you want to force administratively here.
+// The preferences will be forced for each session in all profiles.
+// The VNC user ('headles:headless' by default) has got permissions to modify this file.
+```
+
+The non-root **VNC user** cannot delete the profile itself, but can always delete or edit its content.
 
 [TOC](#user-content-table-of-content)
 
 ## Using pre-configured Firefox profiles
 
-Containers based on the image with Firefox ([accetto/ubuntu-vnc-xfce-firefox](https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox/)) can make use of the additional mounting point **/headless/.mozilla** and mount some externally accessible folder on it. It could be a local named volume (e.g. **my_Profile**) or a shared folder (e.g. **/share/homes/joe/fxprofile**).
+Containers created from the images with Firefox ([accetto/ubuntu-vnc-xfce-firefox](https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox/)) can make use of the additional mounting point **/headless/.mozilla** and mount some externally accessible folder on it. It could be a local named volume (e.g. **my_Profile**) or a shared folder (e.g. **/share/homes/joe/fxprofile**).
 
 The following container uses the shared folder **/share/homes/joe/fxprofile** for the Firefox profile data:
 
