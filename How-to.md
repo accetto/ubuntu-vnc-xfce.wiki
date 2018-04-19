@@ -5,10 +5,10 @@
 
 - [How to create containers?](#user-content-creating-containers)
 - [How to use the containers?](#user-content-using-containers)
-- [How to override the VNC password?](#user-content-overriding-vnc-password)
-- [How to override the VNC resolution?](#user-content-overriding-vnc-resolution)
-- [How to override the VNC user?](#user-content-overriding-vnc-user)
-- [How to override the VNC blacklist parameters?](#user-content-overriding-vnc-blacklist-parameters)
+- [How to override VNC password?](#user-content-overriding-vnc-password)
+- [How to override VNC resolution?](#user-content-overriding-vnc-resolution)
+- [How to override VNC user?](#user-content-overriding-vnc-user)
+- [How to override VNC blacklist parameters?](#user-content-overriding-vnc-blacklist-parameters)
 - [How to use pre-configured Firefox preferences?](#user-content-using-pre-configured-firefox-preferences)
 - [How to use pre-configured Firefox profiles?](#user-content-using-pre-configured-firefox-profiles)
 - [How to build an image with a pre-configured Firefox profile?](#user-content-building-image-with-pre-configured-firefox-profile)
@@ -134,7 +134,7 @@ The VNC parameters **BlacklistTimeout** and **BlacklistThreshold** are configura
 
 ## Using pre-configured Firefox preferences
 
-Containers created from the images with Firefox ([accetto/ubuntu-vnc-xfce-firefox](https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox/)) come with two configuration files you can put your default Firefox preferences in. These two files have slightly different functions and are stored in different folders, but both are fully editable by the non-root **VNC user** (**headless:headless** by default).
+Containers created from the images with Firefox ([accetto/ubuntu-vnc-xfce-firefox](https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox/)) come with two configuration files you can put your default Firefox preferences in. These two files have slightly different functions and they are stored in different folders, but they are both editable by the non-root **VNC user**.
 
 ### user.js
 
@@ -188,6 +188,10 @@ The file **accetto-all.js** is effectively empty because its content looks curre
 ```
 
 The non-root **VNC user** cannot delete the profile itself, but can always delete or edit its content.
+
+### Dockerfile-firefox-preferences
+
+TODO
 
 [TOC](#user-content-table-of-content)
 
