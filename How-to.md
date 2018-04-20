@@ -24,6 +24,8 @@
 [acceto-docker-vnc-base]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce/
 [accetto-docker-vnc-firefox]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox/
 
+[accetto-github-extras]: https://github.com/accetto/ubuntu-vnc-xfce/tree/master/extras
+
 ## Creating containers
 
 The [base image][acceto-docker-vnc-base] can be used for creating headless [Ubuntu][docker-ubuntu] containers with [Xfce][xfce] desktops, that are accessible over **VNC** or [noVNC][novnc]. Be aware that such containers run under the privileged **root** user by default.
@@ -189,9 +191,11 @@ The file **accetto-all.js** is effectively empty because its content looks curre
 
 The non-root **VNC user** cannot delete the profile itself, but can always delete or edit its content.
 
-### Dockerfile-firefox-preferences
+### Embedding preferences into images
 
-TODO
+Copying your Firefox preferences into the file **user.js** after creating a new container is easy. However, if you have to do it frequently, you may prefer to embed your favorite preferences into a new image. Then you can clone your very own pre-configured browser containers really quickly.
+
+The ready-to-use Dockerfiles are contained in the [repository][accetto-github-extras].
 
 [TOC](#user-content-table-of-content)
 
