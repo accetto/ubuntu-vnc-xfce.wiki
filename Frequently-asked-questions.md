@@ -2,6 +2,8 @@
 
 - [What ports are exposed?](#user-content-exposed-ports)
 - [What external volumes are used?](#user-content-external-volumes)
+- [What Ubuntu version is installed?](#user-content-checking-ubuntu-version)
+- [What Firefox version is installed?](#user-content-checking-firefox-version)
 
 ## Exposed ports
 
@@ -27,4 +29,42 @@ A volume mounted to the latter mounting point can be optionally pre-loaded with 
 
 [TOC](#user-content-table-of-content)
 
+## Checking Ubuntu version
 
+You can check the Ubuntu version installed in the container by typing the following command into the terminal window:
+
+```bash
+lsb_release -a
+```
+
+The output will look similar to this:
+
+<!-- spell-checker: disable -->
+
+```text
+No LSB modules are available.
+Distributor ID:	Ubuntu
+Description:	Ubuntu 17.10
+Release:	17.10
+Codename:	artful
+```
+
+[TOC](#user-content-table-of-content)
+
+## Checking Firefox version
+
+You can check the Firefox version installed in the container by typing the following command into the terminal window:
+
+```bash
+firefox -v
+```
+
+The output will look similar to this:
+
+<!-- spell-checker: disable -->
+
+```text
+Mozilla Firefox 59.0.2
+```
+
+[TOC](#user-content-table-of-content)

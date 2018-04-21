@@ -10,9 +10,9 @@
 - [How to override VNC user?](#user-content-overriding-vnc-user)
 - [How to override VNC blacklist parameters?](#user-content-overriding-vnc-blacklist-parameters)
 - [How to use pre-configured Firefox preferences?](#user-content-using-pre-configured-firefox-preferences)
-- [How to build an image with pre-configured Firefox preferences?](#user-content-building-images-with-pre-configured-firefox-preferences)
+- [How to build images with pre-configured Firefox preferences?](#user-content-building-images-with-pre-configured-firefox-preferences)
 - [How to use pre-configured Firefox profiles?](#user-content-using-pre-configured-firefox-profiles)
-- [How to build an image with a pre-configured Firefox profile?](#user-content-building-images-with-pre-configured-firefox-profile)
+- [How to build images with a pre-configured Firefox profile?](#user-content-building-images-with-pre-configured-firefox-profile)
 
 [docker-ubuntu]: https://hub.docker.com/_/ubuntu/
 [xfce]: http://www.xfce.org
@@ -124,7 +124,7 @@ The **root** user on the other hand can be specified numerically or by its name 
 
 >docker run -d -P **--user root** accetto/ubuntu-vnc-xfce-firefox
 
-Again, depending on the use case, running a container under the privileged **root** user could be seen as an advantage or a disadvantage. In any case, potential securiry risks should be considered.
+Again, depending on the use case, running a container under the privileged **root** user could be seen as an advantage or a disadvantage. In any case, potential security risks should be considered.
 
 [TOC](#user-content-table-of-content)
 
@@ -195,13 +195,15 @@ The file **accetto-all.js** is effectively empty because its content looks curre
 // The VNC user ('headless:headless' by default) has got permissions to modify this file.
 ```
 
-The non-root **VNC user** cannot delete the profile itself, but can always delete or edit its content.
+The non-root **VNC user** cannot delete the file itself, but can always delete or edit its content.
+
+[TOC](#user-content-table-of-content)
 
 ## Building images with pre-configured Firefox preferences
 
-Copying frequently used Firefox preferences into the file **user.js** after creating a new container is really easy. However, you may prefer to embed your favorite preferences into a new image. Then you can clone your very own pre-configured browser containers even faster.
+Copying Firefox user preferences into the file **user.js** after creating a new container is really easy. However, you may prefer to embed your favorite preferences into a new image. Then you can create your very own browser containers even faster.
 
-The ready-to-use Dockerfiles are contained in the [repository][accetto-github-extras].
+The ready-to-use Dockerfiles for creating such images are contained in the [repository][accetto-github-extras].
 
 For example, if you use the file [Dockerfile-firefox-preferences][accetto-github-dockerfile-firefox-preferences], you have to put your preferences into the file **user.js** or **accetto-all.js**. The difference between them is explained [here](#user-content-using-pre-configured-firefox-preferences).
 
@@ -218,7 +220,7 @@ Then you can build the image like this (do not overlook the period at the end of
 docker build -f Dockerfile-firefox-preferences -t accetto/ubuntu-vnc-xfce-firefox-preferences .
 ```
 
-The new image **accetto/ubuntu-vnc-xfce-firefox-preferences** will now included your very own Firefox preferences.
+The new image **accetto/ubuntu-vnc-xfce-firefox-preferences** will now include your very own Firefox preferences.
 
 [TOC](#user-content-table-of-content)
 
@@ -268,6 +270,6 @@ Using the provided [Dockerfile-firefox-profile](https://github.com/accetto/ubunt
 
     docker build -f Dockerfile-firefox-profile -t accetto/ubuntu-vnc-xfce-firefox-profile .
 
-The new image **accetto/ubuntu-vnc-xfce-firefox-profile** will now included your very own Firefox configuration. This way it's easy to quickly create light-weight and pre-configured [Firefox](https://www.mozilla.org) browser containers.
+The new image **accetto/ubuntu-vnc-xfce-firefox-profile** will now include your very own Firefox profile. This way it's really easy to create pre-configured [Firefox](https://www.mozilla.org) browser containers.
 
 [TOC](#user-content-table-of-content)
