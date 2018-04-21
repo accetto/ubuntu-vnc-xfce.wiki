@@ -7,7 +7,7 @@ The repository contains resources for building Docker images based on [Ubuntu][d
 The images can be successfully built and used on NAS devices. They
 have been tested with [Container Station][container-station] from [QNAP][qnap].
 
-The pre-built and regularly maintained images are contained in the [Docker repository](accetto-docker).
+The pre-built and regularly maintained images are contained in the [Docker repository][accetto-docker].
 
 For the basic description check the project's [README](https://github.com/accetto/ubuntu-vnc-xfce/blob/master/README.md) and [CHANGELOG](https://github.com/accetto/ubuntu-vnc-xfce/blob/master/changelog.md) files.
 
