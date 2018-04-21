@@ -10,8 +10,9 @@
 - [How to override VNC user?](#user-content-overriding-vnc-user)
 - [How to override VNC blacklist parameters?](#user-content-overriding-vnc-blacklist-parameters)
 - [How to use pre-configured Firefox preferences?](#user-content-using-pre-configured-firefox-preferences)
+- [How to build an image with pre-configured Firefox preferences?](#user-content-building-images-with-pre-configured-firefox-preferences)
 - [How to use pre-configured Firefox profiles?](#user-content-using-pre-configured-firefox-profiles)
-- [How to build an image with a pre-configured Firefox profile?](#user-content-building-image-with-pre-configured-firefox-profile)
+- [How to build an image with a pre-configured Firefox profile?](#user-content-building-images-with-pre-configured-firefox-profile)
 
 [docker-ubuntu]: https://hub.docker.com/_/ubuntu/
 [xfce]: http://www.xfce.org
@@ -25,6 +26,7 @@
 [accetto-docker-vnc-firefox]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce-firefox/
 
 [accetto-github-extras]: https://github.com/accetto/ubuntu-vnc-xfce/tree/master/extras
+[accetto-github-dockerfile-firefox-preferences]: https://github.com/accetto/ubuntu-vnc-xfce/blob/master/extras/Dockerfile-firefox-preferences
 
 ## Creating containers
 
@@ -159,6 +161,8 @@ However, if you change your mind or just made a mistake, then you can use the ba
 
 The default **user.js** content looks currently like this:
 
+<!-- spell-checker: disable -->
+
 ```javascript
 // Issue #2: Firefox tab crashes "Gah. Your tab just crashed."
 // Mitigate the tab crashing problem by forcing the following preferences:
@@ -168,7 +172,7 @@ user_pref("browser.tabs.remote.autostart.2", false);
 // Add the preferences you want to force here.
 // The preferences will be forced for each session, but only in the profile containing this file.
 // There is also a backup copy of this file (/headless/.mozilla/firefox/user.js.txt).
-// The VNC user ('headles:headless' by default) has got permissions to modify or delete this file.
+// The VNC user ('headless:headless' by default) has got permissions to modify or delete this file.
 ```
 
 ### accetto-all.js
@@ -176,6 +180,8 @@ user_pref("browser.tabs.remote.autostart.2", false);
 The second file is named **accetto-all.js** and it is stored in the folder **/usr/lib/firefox/browser/defaults/preferences/all-accetto.js**. The preferences put into this file will be also forced for each new Firefox sessions, but in all profiles. If you delete a profile and a create new file, these preferences will be always applied.
 
 The file **accetto-all.js** is effectively empty because its content looks currently like this:
+
+<!-- spell-checker: disable -->
 
 ```javascript
 // Issue #2: Firefox tab crashes "Gah. Your tab just crashed."
@@ -186,16 +192,33 @@ The file **accetto-all.js** is effectively empty because its content looks curre
 
 // Add the preferences you want to force administratively here.
 // The preferences will be forced for each session in all profiles.
-// The VNC user ('headles:headless' by default) has got permissions to modify this file.
+// The VNC user ('headless:headless' by default) has got permissions to modify this file.
 ```
 
 The non-root **VNC user** cannot delete the profile itself, but can always delete or edit its content.
 
-### Embedding preferences into images
+## Building images with pre-configured Firefox preferences
 
-Copying your Firefox preferences into the file **user.js** after creating a new container is easy. However, if you have to do it frequently, you may prefer to embed your favorite preferences into a new image. Then you can clone your very own pre-configured browser containers really quickly.
+Copying frequently used Firefox preferences into the file **user.js** after creating a new container is really easy. However, you may prefer to embed your favorite preferences into a new image. Then you can clone your very own pre-configured browser containers even faster.
 
 The ready-to-use Dockerfiles are contained in the [repository][accetto-github-extras].
+
+For example, if you use the file [Dockerfile-firefox-preferences][accetto-github-dockerfile-firefox-preferences], you have to put your preferences into the file **user.js** or **accetto-all.js**. The difference between them is explained [here](#user-content-using-pre-configured-firefox-preferences).
+
+The both files are expected in the folder **./src/firefox/install** because the Dockerfile contains the following two lines:
+
+```dockerfile
+COPY ./src/firefox/install/user.js /headless/.mozilla/firefox/profile0.default
+COPY ./src/firefox/install/user.js /headless/.mozilla/firefox/user.js.txt
+```
+
+Then you can build the image like this (do not overlook the period at the end of line):
+
+```docker
+docker build -f Dockerfile-firefox-preferences -t accetto/ubuntu-vnc-xfce-firefox-preferences .
+```
+
+The new image **accetto/ubuntu-vnc-xfce-firefox-preferences** will now included your very own Firefox preferences.
 
 [TOC](#user-content-table-of-content)
 
@@ -215,7 +238,7 @@ Be aware that the folder **/share/homes/joe/fxprofile** will be created if it ha
 
 [TOC](#user-content-table-of-content)
 
-## Building image with pre-configured Firefox profile
+## Building images with pre-configured Firefox profile
 
 Using a simple Dockerfile it is easy to create a new Docker image, which will already include a pre-configured Firefox profile data.
 
@@ -241,7 +264,7 @@ For example, the provided [Dockerfile-firefox-profile](https://github.com/accett
 
     COPY ./src/firefox/profile/ $HOME/.mozilla/
 
-Using the provided [Dockerfile-firefox-profile](https://github.com/accetto/ubuntu-vnc-xfce.git) you can build the new image like this (do not overlook the period at the end):
+Using the provided [Dockerfile-firefox-profile](https://github.com/accetto/ubuntu-vnc-xfce.git) you can build the new image like this (do not overlook the period at the end of line):
 
     docker build -f Dockerfile-firefox-profile -t accetto/ubuntu-vnc-xfce-firefox-profile .
 
