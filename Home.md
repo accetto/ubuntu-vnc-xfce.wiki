@@ -1,4 +1,4 @@
-# Headless Ubuntu/Xfce with VNC/noVNC and customizable Firefox
+# Headless Ubuntu/Xfce containers with VNC/noVNC and customizable Firefox
 
 This Wiki contains supplementary documentation for the repository [accetto/ubuntu-vnc-xfce][accetto-github].
 
