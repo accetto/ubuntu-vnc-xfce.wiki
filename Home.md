@@ -1,6 +1,6 @@
 # Headless Ubuntu/Xfce containers with VNC/noVNC and customizable Firefox
 
-This Wiki contains supplementary documentation for the repository [accetto/ubuntu-vnc-xfce][accetto-github].
+This Wiki contains supplementary documentation for the GitHub repository [accetto/ubuntu-vnc-xfce][accetto-github].
 
 The repository contains resources for building Docker images based on [Ubuntu][docker-ubuntu], with [Xfce][xfce] desktops and headless **VNC**/[noVNC][novnc] environments. Resources for building images with customizable [Firefox][firefox] browser are included as well.
 

@@ -142,9 +142,9 @@ Containers created from the images with Firefox ([accetto/ubuntu-vnc-xfce-firefo
 
 ### user.js
 
-The first file is named **user.js** and it is stored in the folder **/headless/.mozilla/firefox/profile0.default/**. The folder is a pre-created folder for the default Firefox profile, but it contains only the **user.js** file at first. The actual profile will be created by the Firefox itself on its first start.
+The first file is named **user.js** and it is stored in the folder **/headless/.mozilla/firefox/profile0.default/**. The folder is a pre-created folder for the default Firefox profile, but it contains only the **user.js** file at first (proto-profile). The actual profile content will be created by the Firefox itself on its first start.
 
-You can rename the profile folder if you don't like the default name. However, you have to adjust the **/headless/.mozilla/firefox/profiles.ini** file accordingly:
+You can rename the proto-profile folder if you don't like the default name. However, you have to adjust the **/headless/.mozilla/firefox/profiles.ini** file accordingly:
 
 <!-- markdownlint-disable MD009 -->
 > [Profile0]  
@@ -157,7 +157,7 @@ Preferences put into the **user.js** will be forced for each new Firefox session
 
 If the profile containing the **user.js** is deleted and a new one is created, then there will be no **user.js**. If that's what you want, then you can also delete the file alone. It will not be recreated automatically. 
 
-However, if you change your mind or just made a mistake, then you can use the backup copy **/headless/.mozilla/firefox/user.js.txt**. Just put it into your new profile folder and renamed it to **user.js**.
+However, if you change your mind or just made a mistake, you can use the proto-profile backup copy **/headless/firefox.backup**. Just get the **user.js** file from there.
 
 The default **user.js** content looks currently like this:
 
