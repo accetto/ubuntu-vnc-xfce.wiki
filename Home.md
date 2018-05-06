@@ -1,25 +1,35 @@
-# Headless Ubuntu/Xfce containers with VNC/noVNC and customizable Firefox
+# Headless Ubuntu/Xfce containers with VNC/noVNC
 
-This Wiki contains supplementary documentation for the GitHub repository [accetto/ubuntu-vnc-xfce][accetto-github].
+This Wiki contains supplementary documentation for the GitHub repository [accetto/ubuntu-vnc-xfce][this-github]. The repository contains resources for building Docker images based on [Ubuntu][docker-ubuntu], with [Xfce][xfce] desktops and headless **VNC**/[noVNC][novnc] environments.
 
-The repository contains resources for building Docker images based on [Ubuntu][docker-ubuntu], with [Xfce][xfce] desktops and headless **VNC**/[noVNC][novnc] environments. Resources for building images with customizable [Firefox][firefox] browser are included as well.
-
-The images can be successfully built and used on NAS devices. They
+The images can be also successfully built and used on NAS devices. They
 have been tested with [Container Station][container-station] from [QNAP][qnap].
 
 The pre-built and regularly maintained images are contained in the [Docker repository][accetto-docker].
 
-For the basic description check the project's [README](https://github.com/accetto/ubuntu-vnc-xfce/blob/master/README.md) and [CHANGELOG](https://github.com/accetto/ubuntu-vnc-xfce/blob/master/changelog.md) files.
+For the basic description check the project's [README][this-readme] and [CHANGELOG][this-changelog] files.
 
-If you have a problem or a question, please check the repository [Issues](https://github.com/accetto/ubuntu-vnc-xfce/issues) and the [Troubleshooting](troubleshooting), [FAQ](frequently-asked-questions) and [HOWTO](how-to) pages first. Please do not overlook the closed issues.
+If you have a problem or a question, please check the repository [Issues][this-issues] and the [Troubleshooting](troubleshooting), [FAQ](frequently-asked-questions) and [HOWTO](how-to) pages first. Please do not overlook the closed issues.
 
 If you do not find a solution, you can file a new issue. The better you describe the problem, the bigger the chance it'll be solved soon.
 
-<!-- spell-checker: disable -->
+*Remark:* The resources for building images with [Firefox][firefox] browser have been moved to separate repositories [accetto/ubuntu-vnc-xfce-firefox][accetto-github-ubuntu-vnc-xfce-firefox] and [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-github-ubuntu-vnc-xfce-firefox-plus]. Each repository has also its own Wiki.
 
-[accetto-github]: https://github.com/accetto/ubuntu-vnc-xfce
+<!-- References -->
+<!-- spell-checker:disable -->
 
+[this-github]: https://github.com/accetto/ubuntu-vnc-xfce
+[this-changelog]: https://github.com/accetto/ubuntu-vnc-xfce/blob/master/changelog.md
+[this-readme]: https://github.com/accetto/ubuntu-vnc-xfce/blob/master/README.md
+[this-issues]: https://github.com/accetto/ubuntu-vnc-xfce/issues
+
+[accetto-github]: https://github.com/accetto/
 [accetto-docker]: https://hub.docker.com/u/accetto/
+
+[accetto-github-ubuntu-vnc-xfce-firefox]: https://github.com/accetto/ubuntu-vnc-xfce-firefox
+[accetto-github-ubuntu-vnc-xfce-firefox-plus]: https://github.com/accetto/ubuntu-vnc-xfce-firefox-plus
+
+[docker-ubuntu]: https://hub.docker.com/_/ubuntu/
 
 [xfce]: http://www.xfce.org
 [novnc]: https://github.com/kanaka/noVNC

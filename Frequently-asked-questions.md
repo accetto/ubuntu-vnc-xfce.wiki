@@ -1,9 +1,11 @@
+<!-- markdownlint-disable MD002 -->
+<!-- markdownlint-disable MD041 -->
+
 #### Table of content
 
 - [What ports are exposed?](#user-content-exposed-ports)
-- [What external volumes are used?](#user-content-external-volumes)
+- [What volumes can be be used?](#user-content-volumes)
 - [What Ubuntu version is installed?](#user-content-checking-ubuntu-version)
-- [What Firefox version is installed?](#user-content-checking-firefox-version)
 
 ## Exposed ports
 
@@ -14,24 +16,27 @@ Containers created from the images expose the following **TCP** ports:
 
 [TOC](#user-content-table-of-content)
 
-## External volumes
+## Volumes
 
-The images do not create or use any external volumes by default. However, the following mounting point is available in all images:
+The images do not create or use any external volumes by default. However, the following folders make good mounting points:
 
-* `/headless/Documents`
+- /headless/Documents/
+- /headless/Downloads/
+- /headless/Music/
+- /headless/Pictures/
+- /headless/Public/
+- /headless/Templates/
+- /headless/Videos/
 
-The image with [Firefox](https://www.mozilla.org) adds two more mounting points:
+Both *named volumes* and *bind mounts* can be used. More about volumes can be found in [Docker documentation][docker-doc-managing-data].
 
-* `/headless/Downloads`
-* `/headless/.mozilla`
-
-A volume mounted to the latter mounting point can be optionally pre-loaded with a pre-configured Firefox profile.
+Firefox profiles on mounted volumes will survive container destruction.
 
 [TOC](#user-content-table-of-content)
 
 ## Checking Ubuntu version
 
-You can check the Ubuntu version installed in the container by typing the following command into the terminal window:
+You can check the actual Ubuntu version installed in the container by typing the following command into the terminal window:
 
 ```bash
 lsb_release -a
@@ -39,32 +44,17 @@ lsb_release -a
 
 The output will look similar to this:
 
-<!-- spell-checker: disable -->
-
 ```text
 No LSB modules are available.
-Distributor ID:	Ubuntu
-Description:	Ubuntu 17.10
-Release:	17.10
-Codename:	artful
+Distributor ID: Ubuntu
+Description: Ubuntu 18.04 LTS
+Release: 18.04
+Codename: bionic
 ```
 
 [TOC](#user-content-table-of-content)
 
-## Checking Firefox version
+<!-- References -->
+<!-- spell-checker:disable -->
 
-You can check the Firefox version installed in the container by typing the following command into the terminal window:
-
-```bash
-firefox -v
-```
-
-The output will look similar to this:
-
-<!-- spell-checker: disable -->
-
-```text
-Mozilla Firefox 59.0.2
-```
-
-[TOC](#user-content-table-of-content)
+[docker-doc-managing-data]: https://docs.docker.com/storage/
