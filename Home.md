@@ -13,7 +13,7 @@ If you have a problem or a question, please check the repository [Issues][this-i
 
 If you do not find a solution, you can file a new issue. The better you describe the problem, the bigger the chance it'll be solved soon.
 
-*Remark:* The resources for building images with [Firefox][firefox] browser have been moved to separate repositories [accetto/ubuntu-vnc-xfce-firefox][accetto-github-ubuntu-vnc-xfce-firefox] and [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-github-ubuntu-vnc-xfce-firefox-plus]. Each repository has also its own Wiki.
+*Remark:* The resources for building images with [Firefox][firefox] browser have been moved to separate GitHub repositories [accetto/ubuntu-vnc-xfce-firefox][accetto-github-ubuntu-vnc-xfce-firefox] and [accetto/ubuntu-vnc-xfce-firefox-plus][accetto-github-ubuntu-vnc-xfce-firefox-plus]. Each repository has also its own Wiki.
 
 <!-- References -->
 <!-- spell-checker:disable -->

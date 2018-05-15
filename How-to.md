@@ -74,9 +74,9 @@ It's also possible to change the default VNC password for a new image using the 
 
 ## Overriding VNC resolution
 
-The default VNC resolution is set to **1360x768** pixels. To change it for a new container, simply provide the new value through the environment variable **VNC\_RESOLUTION**:
+The default VNC resolution is set to **1024x768** pixels. To change it for a new container, simply provide the new value through the environment variable **VNC\_RESOLUTION**:
 
-> docker run -d -P **-e VNC_RESOLUTION=800x600** accetto/ubuntu-vnc-xfce-firefox
+> docker run -d -P **-e VNC_RESOLUTION=1360x768** accetto/ubuntu-vnc-xfce-firefox
 
 [TOC](#user-content-table-of-content)
 
@@ -100,7 +100,7 @@ Again, depending on the use case, running a container under the privileged **roo
 
 ## Overriding VNC blacklist parameters
 
-The VNC parameters **BlacklistTimeout** and **BlacklistThreshold** are configurable through the build arguments and environment variables **BLACKLIST_TIMEOUT** and **BLACKLIST_THRESHOLD**. Their original default values have been:
+The VNC parameters **BlacklistTimeout** and **BlacklistThreshold** are configurable through the build arguments **ARG_BLACKLIST_TIMEOUT**/**ARG_BLACKLIST_THRESHOLD** and environment variables **BLACKLIST_TIMEOUT**/**BLACKLIST_THRESHOLD**. Their original default values have been:
 
 ```ini
 BlacklistTimetout = 10
