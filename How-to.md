@@ -18,13 +18,13 @@ The following container will listen on the host's **TCP** ports **25901** (VNC) 
 
     docker run -d -p 25901:5901 -p 26901:6901 accetto/ubuntu-vnc-xfce
 
-The following container wil create or re-use the local named volume **my\_Downloads** mounted as `/headless/Downloads`. The container will be accessible through the same **TCP** ports as the one above:
+The following container wil create or re-use the local named volume **my\_Downloads** mounted as `/home/headless/Downloads`. The container will be accessible through the same **TCP** ports as the one above:
 
-    docker run -d -p 25901:5901 -p 26901:6901 -v my_Downloads:/headless/Downloads accetto/ubuntu-vnc-xfce
+    docker run -d -p 25901:5901 -p 26901:6901 -v my_Downloads:/home/headless/Downloads accetto/ubuntu-vnc-xfce
 
 or using the newer syntax with **--mount** flag:
 
-    docker run -d -p 25901:5901 -p 26901:6901 --mount source=my_Downloads,target=/headless/Downloads accetto/ubuntu-vnc-xfce
+    docker run -d -p 25901:5901 -p 26901:6901 --mount source=my_Downloads,target=/home/headless/Downloads accetto/ubuntu-vnc-xfce
 
 [TOC](#user-content-table-of-content)
 
@@ -66,7 +66,7 @@ It's also possible to provide the password through the links:
 
 The default VNC password is **headless**. To change it for a new container, simply provide its value through the environment variable **VNC_PW**:
 
-> docker run -d -P **-e VNC_PW=newpassword** accetto/ubuntu-vnc-xfce-firefox
+> docker run -d -P **-e VNC_PW=newpassword** accetto/ubuntu-vnc-xfce
 
 It's also possible to change the default VNC password for a new image using the build argument **VNC_PW**.
 
@@ -76,7 +76,7 @@ It's also possible to change the default VNC password for a new image using the 
 
 The default VNC resolution is set to **1024x768** pixels. To change it for a new container, simply provide the new value through the environment variable **VNC\_RESOLUTION**:
 
-> docker run -d -P **-e VNC_RESOLUTION=1360x768** accetto/ubuntu-vnc-xfce-firefox
+> docker run -d -P **-e VNC_RESOLUTION=1360x768** accetto/ubuntu-vnc-xfce
 
 [TOC](#user-content-table-of-content)
 
@@ -84,7 +84,7 @@ The default VNC resolution is set to **1024x768** pixels. To change it for a new
 
 To run a new container under a non-root user **2017:2000**, use the **user** parameter of the docker **run** command:
 
-> docker run -d -P **--user 2017:2000** accetto/ubuntu-vnc-xfce-firefox
+> docker run -d -P **--user 2017:2000** accetto/ubuntu-vnc-xfce
 
 There will be some user limitations inside the container because the actual user account is not created this way. Depending on the use case, it could be seen as an advantage or a disadvantage.
 
@@ -92,7 +92,7 @@ Note that in this case the user must be specified numerically (as **uid** or **u
 
 The **root** user on the other hand can be specified numerically or by its name (as **0**, **0:0**, **root** or **root:root**) and it will not be limited in any way:
 
->docker run -d -P **--user root** accetto/ubuntu-vnc-xfce-firefox
+>docker run -d -P **--user root** accetto/ubuntu-vnc-xfce
 
 Again, depending on the use case, running a container under the privileged **root** user could be seen as an advantage or a disadvantage. In any case, potential security risks should be carefully assessed.
 
@@ -103,14 +103,14 @@ Again, depending on the use case, running a container under the privileged **roo
 The VNC parameters **BlacklistTimeout** and **BlacklistThreshold** are configurable through the build arguments **ARG_BLACKLIST_TIMEOUT**/**ARG_BLACKLIST_THRESHOLD** and environment variables **BLACKLIST_TIMEOUT**/**BLACKLIST_THRESHOLD**. Their original default values have been:
 
 ```ini
-BlacklistTimetout = 10
+BlacklistTimeout = 10
 BlacklistThreshold = 5
 ```
 
  However, since the version **1.1.3** they are set to the following values:
 
 ```ini
-BlacklistTimetout = 0
+BlacklistTimeout = 0
 BlacklistThreshold = 20
 ```
 
@@ -118,16 +118,14 @@ It effectively disables the built-in VNC blacklisting, mitigating the VNC connec
 
 The original default values can be restored using the following command:
 
-> docker run -d -P **-e BLACKLIST_TIMEOUT=10 -e BLACKLIST_THRESHOLD=5** accetto/ubuntu-vnc-xfce-firefox
+> docker run -d -P **-e BLACKLIST_TIMEOUT=10 -e BLACKLIST_THRESHOLD=5** accetto/ubuntu-vnc-xfce
 
 [TOC](#user-content-table-of-content)
 
 <!-- References -->
 <!-- spell-checker:disable -->
 
-[firefox]: https://www.mozilla.org
-[xfce]: http://www.xfce.org
-[tigervnc]: http://tigervnc.org
 [novnc]: https://github.com/kanaka/noVNC
-[leafpad]: https://en.wikipedia.org/wiki/Leafpad
+[tigervnc]: http://tigervnc.org
 [tightvnc]: http://www.tightvnc.com
+[xfce]: http://www.xfce.org

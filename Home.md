@@ -1,5 +1,11 @@
 # Headless Ubuntu/Xfce containers with VNC/noVNC
 
+## accetto/ubuntu-vnc-xfce
+
+[Docker Hub][this-docker] - [Git Hub][this-github] - [Changelog][this-changelog]
+
+***
+
 This Wiki contains supplementary documentation for the GitHub repository [accetto/ubuntu-vnc-xfce][this-github]. The repository contains resources for building Docker images based on [Ubuntu][docker-ubuntu], with [Xfce][xfce] desktops and headless **VNC**/[noVNC][novnc] environments.
 
 The images can be also successfully built and used on NAS devices. They
@@ -18,8 +24,9 @@ If you do not find a solution, you can file a new issue. The better you describe
 <!-- References -->
 <!-- spell-checker:disable -->
 
+[this-docker]: https://hub.docker.com/r/accetto/ubuntu-vnc-xfce/
 [this-github]: https://github.com/accetto/ubuntu-vnc-xfce
-[this-changelog]: https://github.com/accetto/ubuntu-vnc-xfce/blob/master/changelog.md
+[this-changelog]: https://github.com/accetto/ubuntu-vnc-xfce/blob/master/CHANGELOG.md
 [this-readme]: https://github.com/accetto/ubuntu-vnc-xfce/blob/master/README.md
 [this-issues]: https://github.com/accetto/ubuntu-vnc-xfce/issues
 
