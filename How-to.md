@@ -9,6 +9,7 @@
 - [How to override VNC resolution?](#user-content-overriding-vnc-resolution)
 - [How to override VNC user?](#user-content-overriding-vnc-user)
 - [How to override VNC blacklist parameters?](#user-content-overriding-vnc-blacklist-parameters)
+- [How to run containers in foreground?](#user-content-running-containers-in-foreground)
 
 ## Creating containers
 
@@ -119,6 +120,54 @@ It effectively disables the built-in VNC blacklisting, mitigating the VNC connec
 The original default values can be restored using the following command:
 
 > docker run -d -P **-e BLACKLIST_TIMEOUT=10 -e BLACKLIST_THRESHOLD=5** accetto/ubuntu-vnc-xfce
+
+[TOC](#user-content-table-of-content)
+
+## Running containers in foreground
+
+The image supports the following container start-up options: `--wait` (default), `--skip`, `--debug` (also `--tail-log`) and `--help`. Their description is provided by the image itself.
+
+The following container will print out the help and then it'll remove itself:
+
+```docker
+docker run --rm accetto/ubuntu-vnc-xfce --help
+```
+
+Excerpt from the output, which describes the other options:
+
+```docker
+OPTIONS:
+-w, --wait      (default) Keeps the UI and the vnc server up until SIGINT or SIGTERM are received.
+                An optional command can be executed after the vnc starts up.
+                example: docker run -d -P accetto/ubuntu-vnc-xfce
+                example: docker run -it -P accetto/ubuntu-vnc-xfce /bin/bash
+
+-s, --skip      Skips the vnc startup and just executes the provided command.
+                example: docker run -it -P accetto/ubuntu-vnc-xfce --skip /bin/bash
+
+-d, --debug     Executes the vnc startup and tails the vnc/noVNC logs.
+                Any parameters after '--debug' are ignored. CTRL-C stops the container.
+                example: docker run -it -P accetto/ubuntu-vnc-xfce --debug
+
+-t, --tail-log  same as '--debug'
+
+-h, --help      Prints out this help.
+                example: docker run --rm accetto/ubuntu-vnc-xfce
+```
+
+It should be noticed, that the `--debug` start-up option does not show the command prompt even if the `-it` run arguments are provided. This is because the container is watching the incoming vnc/noVNC connections and prints out their logs in real time. However, it is easy to attach to the running container like in the following example.
+
+In the first terminal window on the host computer, create a new container named **foo**:
+
+```docker
+docker run --name foo accetto/ubuntu-vnc-xfce --debug
+```
+
+In the second terminal window on the host computer, execute the shell inside the **foo** container:
+
+```docker
+docker exec -it foo /bin/bash
+```
 
 [TOC](#user-content-table-of-content)
 

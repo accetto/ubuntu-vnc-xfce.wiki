@@ -6,6 +6,7 @@
 - [What ports are exposed?](#user-content-exposed-ports)
 - [What volumes can be be used?](#user-content-volumes)
 - [What Ubuntu version is installed?](#user-content-checking-ubuntu-version)
+- [Is running in foreground supported?](#user-content-foreground-mode-support)
 
 ## Exposed ports
 
@@ -51,6 +52,12 @@ Description: Ubuntu 18.04 LTS
 Release: 18.04
 Codename: bionic
 ```
+
+[TOC](#user-content-table-of-content)
+
+## Foreground mode support
+
+Yes, containers created from this image can be used running in foreground (interactively). They even support several start-up options. Check the [HOWTO](how-to) page for more information.
 
 [TOC](#user-content-table-of-content)
 
