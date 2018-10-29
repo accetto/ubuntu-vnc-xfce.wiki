@@ -1,17 +1,20 @@
 <!-- markdownlint-disable MD002 -->
+<!-- markdownlint-disable MD026 -->
 <!-- markdownlint-disable MD041 -->
 
 #### Table of content
 
-- [How to create containers?](#user-content-creating-containers)
-- [How to use headless containers?](#user-content-using-headless-containers)
-- [How to override VNC password?](#user-content-overriding-vnc-password)
-- [How to override VNC resolution?](#user-content-overriding-vnc-resolution)
-- [How to override VNC user?](#user-content-overriding-vnc-user)
-- [How to override VNC blacklist parameters?](#user-content-overriding-vnc-blacklist-parameters)
-- [How to run containers in foreground?](#user-content-running-containers-in-foreground)
+- [How to create containers?](#how-to-create-containers)
+- [How to use headless containers?](#how-to-use-headless-containers)
+  - [Over VNC](#over-vnc)
+  - [Over noVNC](#over-novnc)
+- [How to override VNC password?](#how-to-override-vnc-password)
+- [How to override VNC resolution?](#how-to-override-vnc-resolution)
+- [How to override VNC user?](#how-to-override-vnc-user)
+- [How to override VNC blacklist parameters?](#how-to-override-vnc-blacklist-parameters)
+- [How to run containers in foreground?](#how-to-run-containers-in-foreground)
 
-## Creating containers
+## How to create containers?
 
 Created containers will run under the privileged **root** user by default.
 
@@ -27,9 +30,9 @@ or using the newer syntax with **--mount** flag:
 
     docker run -d -p 25901:5901 -p 26901:6901 --mount source=my_Downloads,target=/home/headless/Downloads accetto/ubuntu-vnc-xfce
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Using headless containers
+## How to use headless containers?
 
 There are two ways, how to use the created headless containers. Note that the default **VNC user** password is **headless**.
 
@@ -61,9 +64,9 @@ It's also possible to provide the password through the links:
 - `http://mynas:26901/vnc_lite.html?password=headless`
 - `http://mynas:26901/vnc.html?password=headless`
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Overriding VNC password
+## How to override VNC password?
 
 The default VNC password is **headless**. To change it for a new container, simply provide its value through the environment variable **VNC_PW**:
 
@@ -71,17 +74,17 @@ The default VNC password is **headless**. To change it for a new container, simp
 
 It's also possible to change the default VNC password for a new image using the build argument **VNC_PW**.
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Overriding VNC resolution
+## How to override VNC resolution?
 
 The default VNC resolution is set to **1024x768** pixels. To change it for a new container, simply provide the new value through the environment variable **VNC\_RESOLUTION**:
 
 > docker run -d -P **-e VNC_RESOLUTION=1360x768** accetto/ubuntu-vnc-xfce
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Overriding VNC user
+## How to override VNC user?
 
 To run a new container under a non-root user **2017:2000**, use the **user** parameter of the docker **run** command:
 
@@ -97,9 +100,9 @@ The **root** user on the other hand can be specified numerically or by its name 
 
 Again, depending on the use case, running a container under the privileged **root** user could be seen as an advantage or a disadvantage. In any case, potential security risks should be carefully assessed.
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Overriding VNC blacklist parameters
+## How to override VNC blacklist parameters?
 
 The VNC parameters **BlacklistTimeout** and **BlacklistThreshold** are configurable through the build arguments **ARG_BLACKLIST_TIMEOUT**/**ARG_BLACKLIST_THRESHOLD** and environment variables **BLACKLIST_TIMEOUT**/**BLACKLIST_THRESHOLD**. Their original default values have been:
 
@@ -121,9 +124,9 @@ The original default values can be restored using the following command:
 
 > docker run -d -P **-e BLACKLIST_TIMEOUT=10 -e BLACKLIST_THRESHOLD=5** accetto/ubuntu-vnc-xfce
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
-## Running containers in foreground
+## How to run containers in foreground?
 
 The image supports the following container start-up options: `--wait` (default), `--skip`, `--debug` (also `--tail-log`) and `--help`. Their description is provided by the image itself.
 
@@ -169,7 +172,7 @@ In the second terminal window on the host computer, execute the shell inside the
 docker exec -it foo /bin/bash
 ```
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
 
 <!-- References -->
 <!-- spell-checker:disable -->

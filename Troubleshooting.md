@@ -3,7 +3,7 @@
 
 #### Table of content
 
-- [VNC Viewer connection problem "Too many security failures"](#user-content-vnc-viewer-connection-problem-too-many-security-failures)
+- [VNC Viewer connection problem "Too many security failures"](#vnc-viewer-connection-problem-too-many-security-failures)
 
 ## VNC Viewer connection problem "Too many security failures"
 
@@ -23,4 +23,4 @@ BlacklistTimetout = 10
 BlacklistThreshold = 5
 ```
 
-[TOC](#user-content-table-of-content)
+[TOC](#table-of-content)
