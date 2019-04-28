@@ -14,7 +14,7 @@ The pre-built and regularly maintained images are contained in the [Docker repos
 
 For the basic description check the project's [README][this-readme] and [CHANGELOG][this-changelog] files.
 
-If you have found a problem or you just have a question, please check the [Issues][this-issues] and the [Troubleshooting][this-wiki-troubleshooting], [FAQ][this-wiki-faq] and [HOWTO][this-wiki-howto] sections in [Wiki][this-wiki] first. Please do not overlook the closed issues.
+If you have found a problem or you just have a question, please check the [Issues][this-issues] and the [Troubleshooting][this-troubleshooting], [FAQ][this-faq] and [HOWTO][this-howto] sections in [Wiki][this-wiki] first. Please do not overlook the closed issues.
 
 If you do not find a solution, you can file a new issue. The better you describe the problem, the bigger the chance it'll be solved soon.
 
