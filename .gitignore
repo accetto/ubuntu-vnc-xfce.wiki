@@ -12,4 +12,6 @@
 # recommended files on 'https://github.com/github/gitignore'
 
 .vscode
+developer*
+scrap*
 TODO*
