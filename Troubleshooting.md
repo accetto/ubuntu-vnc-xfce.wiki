@@ -1,5 +1,7 @@
+<!-- spell-checker: disable -->
 <!-- markdownlint-disable MD002 -->
 <!-- markdownlint-disable MD041 -->
+<!-- spell-checker: enable -->
 
 Updated: 2018-10-29
 
@@ -9,7 +11,7 @@ Updated: 2018-10-29
 
 ## VNC Viewer connection problem "Too many security failures"
 
-This problem has been reported for containers running on [QNAP](https://www.qnap.com/en/)'s [Container Station](https://www.qnap.com/solution/container_station/en/), when connecting with [TigerVNC](http://tigervnc.org) Viewer. The containers have been created from images older than version **1.1.3** 
+This problem has been reported for containers running on [QNAP](https://www.qnap.com/en/)'s [Container Station](https://www.qnap.com/solution/container_station/en/), when connecting with [TigerVNC](http://tigervnc.org) Viewer. The containers have been created from images older than version **1.1.3**
 
 The problem has been caused by the VNC built-in blacklist policy, which was too tight. It has been mitigated by softening the policy:
 

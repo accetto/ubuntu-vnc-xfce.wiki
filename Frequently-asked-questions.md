@@ -1,6 +1,8 @@
+<!-- spell-checker: disable -->
 <!-- markdownlint-disable MD002 -->
 <!-- markdownlint-disable MD026 -->
 <!-- markdownlint-disable MD041 -->
+<!-- spell-checker: enable -->
 
 Updated: 2018-10-29
 
